@@ -1,194 +1,194 @@
-# Todo Manager CLI
+# 待办事项管理器 CLI
 
-A beautiful and functional command-line todo list application built with Python. This project demonstrates best practices in software development including clean code architecture, comprehensive testing, and user-friendly CLI design.
+一个功能完善且美观的 Python 命令行待办事项应用。该项目展示了软件开发的最佳实践，包括清晰的代码架构、全面的测试和友好的命令行界面设计。
 
-## Features
+## 功能特性
 
-- **Full CRUD Operations**: Add, list, complete, delete todos
-- **Priority Levels**: Organize tasks by high, medium, or low priority
-- **Persistent Storage**: Todos are saved to a JSON file
-- **Beautiful CLI**: Color-coded output with intuitive interface
-- **Statistics**: Track your productivity with detailed stats
-- **Comprehensive Tests**: Full unit test coverage
-- **Unicode Support**: Works with any language and emojis
+- **完整的 CRUD 操作**：添加、列出、完成、删除待办事项
+- **优先级分级**：按高、中、低优先级组织任务
+- **持久化存储**：待办事项保存到 JSON 文件
+- **精美 CLI**：彩色输出和直观的界面
+- **统计信息**：详细的统计数据跟踪你的生产力
+- **全面测试**：完整的单元测试覆盖
+- **Unicode 支持**：支持任何语言和表情符号
 
-## Installation
+## 安装
 
-No external dependencies required! Just Python 3.6+
+无需外部依赖！只需要 Python 3.6+
 
 ```bash
-# Make the CLI executable
+# 使 CLI 可执行
 chmod +x cli.py
 
-# Or run with python
+# 或者使用 python 运行
 python3 cli.py
 ```
 
-## Quick Start
+## 快速开始
 
 ```bash
-# Add a new todo
-python3 cli.py add "Buy groceries" -p high
+# 添加新的待办事项
+python3 cli.py add "买菜" -p high
 
-# List active todos
+# 列出活动的待办事项
 python3 cli.py list
 
-# Mark todo #1 as completed
+# 标记待办事项 #1 为已完成
 python3 cli.py complete 1
 
-# Show all todos (including completed)
+# 显示所有待办事项（包括已完成的）
 python3 cli.py list --all
 
-# View statistics
+# 查看统计信息
 python3 cli.py stats
 
-# Delete a todo
+# 删除待办事项
 python3 cli.py delete 2
 
-# Clear all completed todos
+# 清除所有已完成的待办事项
 python3 cli.py clear
 ```
 
-## Usage
+## 使用方法
 
-### Add a Todo
+### 添加待办事项
 
 ```bash
-python3 cli.py add "Task description" [-p PRIORITY]
+python3 cli.py add "任务描述" [-p 优先级]
 ```
 
-Priority options: `low`, `medium` (default), `high`
+优先级选项：`low`（低）、`medium`（中，默认）、`high`（高）
 
-Examples:
+示例：
 ```bash
-python3 cli.py add "Review pull requests" -p high
-python3 cli.py add "Update documentation"
-python3 cli.py add "Refactor old code" -p low
+python3 cli.py add "审查 PR" -p high
+python3 cli.py add "更新文档"
+python3 cli.py add "重构旧代码" -p low
 ```
 
-### List Todos
+### 列出待办事项
 
 ```bash
 python3 cli.py list [-a/--all]
 ```
 
-- Without flags: Shows only active (incomplete) todos
-- With `--all`: Shows all todos including completed ones
+- 不带参数：只显示活动的（未完成）待办事项
+- 带 `--all` 参数：显示所有待办事项，包括已完成的
 
-### Complete a Todo
+### 完成待办事项
 
 ```bash
 python3 cli.py complete ID
 ```
 
-Example:
+示例：
 ```bash
 python3 cli.py complete 1
 ```
 
-### Delete a Todo
+### 删除待办事项
 
 ```bash
 python3 cli.py delete ID
 ```
 
-Example:
+示例：
 ```bash
 python3 cli.py delete 3
 ```
 
-### View Statistics
+### 查看统计信息
 
 ```bash
 python3 cli.py stats
 ```
 
-Shows:
-- Total todos
-- Completed count
-- Pending count
-- Breakdown by priority level
+显示：
+- 总待办事项数
+- 已完成数量
+- 待处理数量
+- 按优先级分类
 
-### Clear Completed Todos
+### 清除已完成的待办事项
 
 ```bash
 python3 cli.py clear
 ```
 
-Removes all completed todos from your list.
+从列表中删除所有已完成的待办事项。
 
-## Custom Data File
+## 自定义数据文件
 
-By default, todos are stored in `todos.json`. You can specify a custom file:
+默认情况下，待办事项存储在 `todos.json` 中。你可以指定自定义文件：
 
 ```bash
 python3 cli.py --file /path/to/custom.json list
-python3 cli.py --file /path/to/custom.json add "Custom todo"
+python3 cli.py --file /path/to/custom.json add "自定义待办事项"
 ```
 
-## Running Tests
+## 运行测试
 
 ```bash
 python3 test_todo.py
 ```
 
-The test suite includes:
-- 20+ comprehensive unit tests
-- Edge case testing
-- Unicode support verification
-- Persistence testing
+测试套件包括：
+- 20+ 个全面的单元测试
+- 边界情况测试
+- Unicode 支持验证
+- 持久化测试
 
-## Project Structure
+## 项目结构
 
 ```
 demo_todo_app/
-├── todo.py          # Core TodoManager class (CRUD operations)
-├── cli.py           # Command-line interface
-├── test_todo.py     # Unit tests
-└── README.md        # This file
+├── todo.py          # 核心 TodoManager 类（CRUD 操作）
+├── cli.py           # 命令行界面
+├── test_todo.py     # 单元测试
+└── README.md        # 本文件
 ```
 
-## Code Highlights
+## 代码亮点
 
-### Clean Architecture
-- Separation of concerns: business logic vs UI
-- Single responsibility principle
-- Easily testable components
+### 清晰的架构
+- 关注点分离：业务逻辑与界面分离
+- 单一职责原则
+- 易于测试的组件
 
-### Data Persistence
-- JSON-based storage
-- Automatic file creation
-- Graceful error handling
+### 数据持久化
+- 基于 JSON 的存储
+- 自动文件创建
+- 优雅的错误处理
 
-### User Experience
-- Color-coded output
-- Clear status indicators (✓ for completed, ○ for active)
-- Priority highlighting
-- Helpful error messages
+### 用户体验
+- 彩色编码输出
+- 清晰的状态指示器（✓ 表示已完成，○ 表示活动）
+- 优先级高亮显示
+- 有用的错误信息
 
-### Testing
-- 100% coverage of core functionality
-- Edge cases and error conditions
-- Integration tests for persistence
+### 测试
+- 核心功能 100% 覆盖
+- 边界情况和错误条件
+- 持久化集成测试
 
-## Example Session
+## 使用示例
 
 ```bash
-$ python3 cli.py add "Write unit tests" -p high
-✓ Added: #1 Write unit tests
+$ python3 cli.py add "编写单元测试" -p high
+✓ Added: #1 编写单元测试
 
-$ python3 cli.py add "Update README"
-✓ Added: #2 Update README
+$ python3 cli.py add "更新 README"
+✓ Added: #2 更新 README
 
 $ python3 cli.py list
 Active Todos:
-  ○ #1 [HIGH] Write unit tests
-  ○ #2 [MEDIUM] Update README
+  ○ #1 [HIGH] 编写单元测试
+  ○ #2 [MEDIUM] 更新 README
 
 Summary: 2 active, 0 completed
 
 $ python3 cli.py complete 1
-✓ Completed: #1 Write unit tests
+✓ Completed: #1 编写单元测试
 
 $ python3 cli.py stats
 📊 Todo Statistics
@@ -202,16 +202,16 @@ By Priority:
   Low:    0
 ```
 
-## Technical Details
+## 技术细节
 
-### Data Structure
+### 数据结构
 
-Each todo is stored as a JSON object:
+每个待办事项存储为一个 JSON 对象：
 
 ```json
 {
   "id": 1,
-  "task": "Task description",
+  "task": "任务描述",
   "priority": "medium",
   "completed": false,
   "created_at": "2025-11-12T10:30:00.000000",
@@ -219,34 +219,34 @@ Each todo is stored as a JSON object:
 }
 ```
 
-### Color Codes
+### 颜色编码
 
-- **Green**: Completed items, success messages
-- **Yellow**: Active items, pending status
-- **Red**: High priority items, errors
-- **Cyan**: Low priority items, IDs
-- **Blue**: Completed task text
+- **绿色**：已完成的项目、成功消息
+- **黄色**：活动项目、待处理状态
+- **红色**：高优先级项目、错误
+- **青色**：低优先级项目、ID
+- **蓝色**：已完成的任务文本
 
-## Contributing
+## 贡献
 
-This is a demonstration project, but feel free to:
-- Add new features
-- Improve the UI
-- Enhance test coverage
-- Optimize performance
+这是一个演示项目，但欢迎：
+- 添加新功能
+- 改进用户界面
+- 增强测试覆盖
+- 优化性能
 
-## License
+## 许可证
 
-This is a demo project created by Claude Code. Use it however you like!
+这是由 Claude Code 创建的演示项目。随意使用！
 
-## About
+## 关于
 
-This application was built to demonstrate Claude Code's capabilities in:
-- Software architecture and design
-- Python programming
-- CLI development
-- Unit testing
-- Documentation
-- Git workflow
+该应用程序旨在展示 Claude Code 的能力：
+- 软件架构和设计
+- Python 编程
+- CLI 开发
+- 单元测试
+- 文档编写
+- Git 工作流
 
-Created with Claude Code - The AI-powered coding assistant.
+使用 Claude Code 创建 - AI 驱动的编码助手。
