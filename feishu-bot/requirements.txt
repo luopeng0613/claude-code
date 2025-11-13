@@ -1,0 +1,6 @@
+# 飞书机器人依赖
+flask==3.0.0
+requests==2.31.0
+python-dotenv==1.0.0
+apscheduler==3.10.4
+pycryptodome==3.19.0
