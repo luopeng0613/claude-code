@@ -1,0 +1,10 @@
+# 数据库质量检查工具依赖
+
+# MySQL 支持
+pymysql>=1.0.0
+
+# PostgreSQL 支持
+psycopg2-binary>=2.9.0
+
+# 可选：更好的命令行参数解析
+# argparse 已内置在 Python 3.2+
